@@ -7,20 +7,22 @@ public class TrainConsistApp {
 
         System.out.println("=== Train Consist Management App ===");
 
-        // ---------------- LinkedHashSet for Train Formation ----------------
-        Set<String> trainFormation = new LinkedHashSet<>();
+        // ---------------- HashMap for Bogie → Capacity ----------------
+        Map<String, Integer> bogieCapacity = new HashMap<>();
 
-        // ---------------- Attach Bogies ----------------
-        trainFormation.add("Engine");
-        trainFormation.add("Sleeper");
-        trainFormation.add("Cargo");
-        trainFormation.add("Guard");
+        // ---------------- Insert Bogie Capacities ----------------
+        bogieCapacity.put("Sleeper", 72);
+        bogieCapacity.put("AC Chair", 48);
+        bogieCapacity.put("First Class", 36);
+        bogieCapacity.put("Cargo", 1000); // load capacity (kg)
 
-        // ---------------- Attempt Duplicate ----------------
-        trainFormation.add("Sleeper"); // Duplicate (ignored)
+        System.out.println("\nBogie Capacity Details:");
 
-        System.out.println("\nFinal Train Formation (Insertion Order Preserved):");
-        System.out.println(trainFormation);
+        // ---------------- Iterate using entrySet() ----------------
+        for (Map.Entry<String, Integer> entry : bogieCapacity.entrySet()) {
+            System.out.println("Bogie: " + entry.getKey() +
+                    " → Capacity: " + entry.getValue());
+        }
 
         System.out.println("\nProgram continues...");
     }
