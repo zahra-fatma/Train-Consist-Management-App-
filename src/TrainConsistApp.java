@@ -7,33 +7,21 @@ public class TrainConsistApp {
 
         System.out.println("=== Train Consist Management App ===");
 
-        // Passenger bogies list
-        List<String> passengerBogies = new ArrayList<>();
+        // ---------------- HashSet for Unique Bogie IDs ----------------
+        Set<String> bogieIDs = new HashSet<>();
 
-        // ---------------- ADD Bogies ----------------
-        passengerBogies.add("Sleeper");
-        passengerBogies.add("AC Chair");
-        passengerBogies.add("First Class");
+        // ---------------- Add Bogie IDs (with duplicates) ----------------
+        bogieIDs.add("BG101");
+        bogieIDs.add("BG102");
+        bogieIDs.add("BG103");
+        bogieIDs.add("BG101"); // Duplicate
+        bogieIDs.add("BG102"); // Duplicate
 
-        System.out.println("\nPassenger Bogies after addition:");
-        System.out.println(passengerBogies);
+        // ---------------- Display Result ----------------
+        System.out.println("\nBogie IDs after insertion (duplicates ignored):");
+        System.out.println(bogieIDs);
 
-        // ---------------- REMOVE Bogie ----------------
-        passengerBogies.remove("AC Chair");
-
-        System.out.println("\nAfter removing AC Chair:");
-        System.out.println(passengerBogies);
-
-        // ---------------- CHECK EXISTENCE ----------------
-        if (passengerBogies.contains("Sleeper")) {
-            System.out.println("\nSleeper bogie exists in the train.");
-        } else {
-            System.out.println("\nSleeper bogie not found.");
-        }
-
-        // ---------------- FINAL STATE ----------------
-        System.out.println("\nFinal Passenger Bogie List:");
-        System.out.println(passengerBogies);
+        System.out.println("\nTotal unique bogies: " + bogieIDs.size());
 
         System.out.println("\nProgram continues...");
     }
