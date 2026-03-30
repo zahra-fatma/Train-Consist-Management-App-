@@ -7,21 +7,35 @@ public class TrainConsistApp {
 
         System.out.println("=== Train Consist Management App ===");
 
-        // ---------------- HashSet for Unique Bogie IDs ----------------
-        Set<String> bogieIDs = new HashSet<>();
+        // ---------------- LinkedList for Train Consist ----------------
+        LinkedList<String> trainConsist = new LinkedList<>();
 
-        // ---------------- Add Bogie IDs (with duplicates) ----------------
-        bogieIDs.add("BG101");
-        bogieIDs.add("BG102");
-        bogieIDs.add("BG103");
-        bogieIDs.add("BG101"); // Duplicate
-        bogieIDs.add("BG102"); // Duplicate
+        // ---------------- Add Bogies ----------------
+        trainConsist.add("Engine");
+        trainConsist.add("Sleeper");
+        trainConsist.add("AC");
+        trainConsist.add("Cargo");
+        trainConsist.add("Guard");
 
-        // ---------------- Display Result ----------------
-        System.out.println("\nBogie IDs after insertion (duplicates ignored):");
-        System.out.println(bogieIDs);
+        System.out.println("\nInitial Train Consist:");
+        System.out.println(trainConsist);
 
-        System.out.println("\nTotal unique bogies: " + bogieIDs.size());
+        // ---------------- Insert Pantry Car at Position 2 ----------------
+        trainConsist.add(2, "Pantry Car");
+
+        System.out.println("\nAfter inserting Pantry Car at position 2:");
+        System.out.println(trainConsist);
+
+        // ---------------- Remove First and Last Bogie ----------------
+        trainConsist.removeFirst();
+        trainConsist.removeLast();
+
+        System.out.println("\nAfter removing first and last bogies:");
+        System.out.println(trainConsist);
+
+        // ---------------- Final Output ----------------
+        System.out.println("\nFinal Ordered Train Consist:");
+        System.out.println(trainConsist);
 
         System.out.println("\nProgram continues...");
     }
